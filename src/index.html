@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>João Rafael Silva | Front-End Software Engineer</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Front-End Software Engineer working for Bank of Montreal (BMO) through Exadel, building digital products with good usability, HCI research background, and experience across enterprise, banking, mobility, and product platforms.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="keywords" content="João Rafael Silva, Front-End Software Engineer, Angular, TypeScript, HCI, portfolio, software projects">
+  <meta name="author" content="João Rafael Silva">
+  <meta name="theme-color" content="#2D54DF">
+
+  <link rel="canonical" href="https://joao-rafael.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:site_name" content="João Rafael Silva">
+  <meta property="og:title" content="João Rafael Silva | Front-End Software Engineer">
+  <meta
+    property="og:description"
+    content="Front-End Software Engineer working for Bank of Montreal (BMO) through Exadel, building digital products with good usability, HCI research background, and experience across enterprise, banking, mobility, and product platforms.">
+  <meta property="og:url" content="https://joao-rafael.github.io/">
+  <meta property="og:image" content="https://joao-rafael.github.io/assets/profile.jpg">
+  <meta property="og:image:secure_url" content="https://joao-rafael.github.io/assets/profile.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="2544">
+  <meta property="og:image:height" content="2542">
+  <meta property="og:image:alt" content="Photo of João Rafael Silva">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="João Rafael Silva | Front-End Software Engineer">
+  <meta
+    name="twitter:description"
+    content="Front-End Software Engineer working for Bank of Montreal (BMO) through Exadel, building digital products with good usability, HCI research background, and experience across enterprise, banking, mobility, and product platforms.">
+  <meta name="twitter:image" content="https://joao-rafael.github.io/assets/profile.jpg">
+  <meta name="twitter:image:alt" content="Photo of João Rafael Silva">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "João Rafael Silva",
+      "url": "https://joao-rafael.github.io/",
+      "image": "https://joao-rafael.github.io/assets/profile.jpg",
+      "jobTitle": "Front-End Software Engineer",
+      "description": "Front-End Software Engineer working for Bank of Montreal (BMO) through Exadel, building digital products with good usability and a human-computer interaction research background.",
+      "sameAs": [
+        "https://github.com/joao-rafael",
+        "https://www.linkedin.com/in/joao-rafael-silva/",
+        "https://codingbits.space"
+      ],
+      "knowsAbout": [
+        "Front-End Engineering",
+        "Angular",
+        "TypeScript",
+        "Human-Computer Interaction",
+        "Product Engineering",
+        "Usability"
+      ]
+    }
+  </script>
+  <script>
+    (function () {
+      var redirect = sessionStorage.getItem('spa-github-pages-redirect');
+      if (!redirect) return;
+
+      sessionStorage.removeItem('spa-github-pages-redirect');
+      history.replaceState(null, '', redirect);
+    })();
+  </script>
+  <script>
+    (function () {
+      var colors = ['#2D54DF', '#F2A245', '#D02121', '#188F24'];
+      var effects = ['blob', 'rain', 'particles'];
+      var modeKey = 'theme-mode';
+      var accentKey = 'theme-accent';
+      var effectKey = 'background-effect';
+      var mode = localStorage.getItem(modeKey);
+      var previousAccent = localStorage.getItem(accentKey);
+      var previousEffect = localStorage.getItem(effectKey);
+      var accent = colors[Math.floor(Math.random() * colors.length)];
+      var effect = effects[Math.floor(Math.random() * effects.length)];
+
+      if (mode !== 'light' && mode !== 'dark') mode = 'light';
+      if (accent === previousAccent && colors.length > 1) {
+        accent = colors[(colors.indexOf(accent) + 1) % colors.length];
+      }
+      if (effect === previousEffect && effects.length > 1) {
+        effect = effects[(effects.indexOf(effect) + 1) % effects.length];
+      }
+      localStorage.setItem(accentKey, accent);
+      localStorage.setItem(effectKey, effect);
+
+      function hexToRgb(hex) {
+        var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result
+          ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) }
+          : { r: 45, g: 84, b: 223 };
+      }
+
+      function mixColors(foreground, background, amount) {
+        var mixed = {
+          r: Math.round((foreground.r * amount) + (background.r * (1 - amount))),
+          g: Math.round((foreground.g * amount) + (background.g * (1 - amount))),
+          b: Math.round((foreground.b * amount) + (background.b * (1 - amount)))
+        };
+        return '#' + [mixed.r, mixed.g, mixed.b].map(function (value) {
+          return value.toString(16).padStart(2, '0');
+        }).join('');
+      }
+
+      var root = document.documentElement;
+      var rgb = hexToRgb(accent);
+      var isDark = mode === 'dark';
+      var pageBg = isDark ? '#0f0f0f' : '#ffffff';
+      var surfaceBg = isDark ? '#1a1a1a' : '#f5f5f5';
+      var surfaceRgb = hexToRgb(surfaceBg);
+
+      root.setAttribute('data-color-mode', mode);
+      root.setAttribute('data-background-effect', effect);
+      root.style.setProperty('--color-primary', accent);
+      root.style.setProperty('--gradient-main', 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', 0.35)');
+      root.style.setProperty('--gradient-secondary', 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', 0.25)');
+      root.style.setProperty('--gradient-tertiary', 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', 0.08)');
+      root.style.setProperty('--bg-primary', pageBg);
+      root.style.setProperty('--bg-secondary', surfaceBg);
+      root.style.setProperty('--text-primary', isDark ? '#e8e8e8' : '#1a1a1a');
+      root.style.setProperty('--text-secondary', isDark ? '#a8a8a8' : '#666666');
+      root.style.setProperty('--border-color', isDark ? '#444444' : '#cccccc');
+      root.style.setProperty('--shadow-color', isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.1)');
+      root.style.setProperty('--card-bg', mixColors(rgb, surfaceRgb, isDark ? 0.28 : 0.16));
+      root.style.setProperty('--card-bg-hover', mixColors(rgb, surfaceRgb, isDark ? 0.38 : 0.24));
+      root.style.setProperty('--card-image-overlay-opacity', isDark ? '0.36' : '0.18');
+      root.style.setProperty('--card-image-overlay-hover-opacity', isDark ? '0.52' : '0.3');
+      window.__themeAccentApplied = true;
+      window.__backgroundEffectApplied = true;
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="mat-typography">
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<img src="./../assets/upper-left.svg" alt="" aria-hidden="true" class="corner-svg upper-left">
+<img src="./../assets/upper-right.svg" alt="" aria-hidden="true" class="corner-svg upper-right">
+<img src="./../assets/bottom-left.svg" alt="" aria-hidden="true" class="corner-svg bottom-left">
+<img src="./../assets/bottom-right.svg" alt="" aria-hidden="true" class="corner-svg bottom-right">
+
+<app-background></app-background>
+<div class="mobile-bg" aria-hidden="true"></div>
+
+<main class="wrapper">
+
+  <div class="top-controls">
+    <nav class="lang-switcher" [attr.aria-label]="i18n.t().controls.languageSelector">
+      <div class="lang-switcher__inner">
+        @for (lang of langs; track lang) {
+          <button
+            class="lang-switcher__btn"
+            [class.lang-switcher__btn--active]="i18n.activeLang() === lang"
+            (click)="setLang(lang)"
+            [attr.aria-pressed]="i18n.activeLang() === lang"
+            [attr.aria-label]="languageLabels[lang]"
+            [attr.title]="languageLabels[lang]">
+            {{ lang.toUpperCase() }}
+          </button>
+        }
+      </div>
+    </nav>
+
+    <div class="color-switcher" [attr.aria-label]="i18n.t().controls.colorSelector">
+      @for (color of themeService.colors; track color.hex) {
+        <button
+          class="color-switcher__btn"
+          type="button"
+          [style.--swatch-color]="color.hex"
+          [class.color-switcher__btn--active]="themeService.getCurrentTheme().primary === color.hex"
+          (click)="selectColor(color.hex)"
+          [attr.aria-pressed]="themeService.getCurrentTheme().primary === color.hex"
+          [attr.title]="i18n.t().controls.switchColor.replace('{color}', i18n.t().controls.colorNames[color.name])"
+          [attr.aria-label]="i18n.t().controls.switchColor.replace('{color}', i18n.t().controls.colorNames[color.name])">
+        </button>
+      }
+    </div>
+
+    <div class="theme-switcher">
+      <button
+        class="theme-switcher__btn"
+        type="button"
+        (click)="motionService.toggle()"
+        [attr.aria-pressed]="motionService.disabled()"
+        [attr.aria-label]="motionService.disabled() ? i18n.t().controls.enableAnimations : i18n.t().controls.disableAnimations"
+        [attr.title]="motionService.disabled() ? i18n.t().controls.enableAnimations : i18n.t().controls.disableAnimations">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (motionService.disabled()) {
+            <path d="M8 5l11 7-11 7z"></path>
+          } @else {
+            <path d="M8 5v14 M16 5v14"></path>
+          }
+        </svg>
+      </button>
+      <button
+        class="theme-switcher__btn"
+        type="button"
+        (click)="backgroundService.nextEffect()"
+        [attr.aria-label]="i18n.t().controls.nextBackground"
+        [attr.title]="i18n.t().controls.nextBackground">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 21 7v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"></path>
+        </svg>
+      </button>
+      <button
+        class="theme-switcher__btn"
+        (click)="toggleTheme()"
+        [attr.title]="themeService.getColorMode() === 'light' ? i18n.t().controls.switchToDarkTheme : i18n.t().controls.switchToLightTheme"
+        [attr.aria-label]="themeService.getColorMode() === 'light' ? i18n.t().controls.switchToDarkTheme : i18n.t().controls.switchToLightTheme">
+        @if (themeService.getColorMode() === 'light') {
+          <!-- Sun icon for light mode -->
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        } @else {
+          <!-- Moon icon for dark mode -->
+          <svg viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="route-shell" [@.disabled]="motionService.disabled()" [@routeFade]="prepareRoute(outlet)">
+    <router-outlet #outlet="outlet"></router-outlet>
+  </div>
+
+  <footer class="app-footer">
+    <span><em>Made</em><span class="app-footer__by">By</span><strong>Rafael</strong></span>
+  </footer>
+</main>
